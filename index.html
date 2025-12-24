@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>🎄 Regalo de Navidad</title>
+
+  <style>
+    *{box-sizing:border-box}
+
+    html, body{
+      height:100%;
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:#000;
+      overflow:hidden;
+    }
+
+    /* Fondos con crossfade */
+    .bg{
+      position:fixed;
+      inset:0;
+      background-size:cover;
+      background-position:center;
+      background-repeat:no-repeat;
+      transition: opacity 1s ease;
+    }
+    .bg.a{opacity:1}
+    .bg.b{opacity:0}
+
+    /* Oscurecido suave para leer texto */
+    .shade{
+      position:fixed;
+      inset:0;
+      background: linear-gradient(
+        to bottom,
+        rgba(0,0,0,0.25),
+        rgba(0,0,0,0.55)
+      );
+    }
+
+    /* Contenedor principal */
+    .wrap{
+      position:relative;
+      height:100%;
+      display:flex;
+      align-items:flex-end;
+      justify-content:center;
+      padding:24px 24px 80px;
+    }
+
+    /* Tarjeta */
+    .card{
+      width:min(720px, 92vw);
+      background: rgba(255,255,255,0.12);
+      border:1px solid rgba(255,255,255,0.25);
+      backdrop-filter: blur(10px);
+      border-radius:22px;
+      padding:26px 22px;
+      color:white;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+
+    h1{
+      margin:0 0 10px;
+      font-size: clamp(26px, 4vw, 40px);
+      line-height:1.1;
+    }
+
+    p{
+      margin:0 0 18px;
+      font-size: clamp(15px, 2.2vw, 18px);
+      line-height:1.45;
+    }
+
+    .actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      align-items:center;
+    }
+
+    .hint{
+      font-size:13px;
+      color:rgba(255,255,255,0.8);
+      margin-right:auto;
+    }
+
+    button{
+      width:auto;
+      border:none;
+      border-radius:999px;
+      padding:12px 18px;
+      font-weight:600;
+      cursor:pointer;
+      background:white;
+      color:#111;
+    }
+
+    button:active{
+      transform:translateY(1px);
+    }
+
+    /* ======== AJUSTES PARA MÓVIL ======== */
+    @media (max-width: 600px){
+      .wrap{
+        padding:16px 16px 110px;
+      }
+
+      .card{
+        width:94vw;
+        padding:18px 16px;
+        border-radius:18px;
+      }
+
+      h1{
+        font-size:26px;
+      }
+
+      p{
+        font-size:15px;
+      }
+
+      .actions{
+        justify-content:space-between;
+      }
+
+      button{
+        width:100%;
+        padding:14px 16px;
+      }
+
+      .hint{
+        width:100%;
+        margin-bottom:10px;
+      }
+    }
+
+    @media (max-height: 700px){
+      .wrap{
+        padding-bottom:70px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Fondos -->
+  <div class="bg a" id="bgA"></div>
+  <div class="bg b" id="bgB"></div>
+  <div class="shade"></div>
+
+  <!-- Contenido -->
+  <main class="wrap">
+    <section class="card">
+      <h1 id="title"></h1>
+      <p id="text"></p>
+
+      <div class="actions">
+        <span class="hint" id="counter"></span>
+        <button id="nextBtn">Siguiente ➜</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // 👉 CAMBIA AQUÍ TUS IMÁGENES
+    const slides = [
+      {
+        img: "img1.jpg",
+        title: "Feliz Navidad Silvia 🐮🐮🐮🩷🎄",
+        text: "Dale a siguiente para ver tu regalo :)"
+      },
+      {
+        img: "img2.jpg",
+        title: "🎁 Para ti",
+        text: "Elige un día y vamos ❤️"
+      }
+    ];
+
+    const bgA = document.getElementById("bgA");
+    const bgB = document.getElementById("bgB");
+    const titleEl = document.getElementById("title");
+    const textEl = document.getElementById("text");
+    const btn = document.getElementById("nextBtn");
+    const counter = document.getElementById("counter");
+
+    let index = 0;
+    let showA = true;
+
+    function showSlide(i){
+      const slide = slides[i];
+      titleEl.textContent = slide.title;
+      textEl.textContent = slide.text;
+      counter.textContent = `${i + 1} / ${slides.length}`;
+
+      const active = showA ? bgA : bgB;
+      const inactive = showA ? bgB : bgA;
+
+      active.style.backgroundImage = `url("${slide.img}")`;
+      active.style.opacity = "1";
+      inactive.style.opacity = "0";
+    }
+
+    // Precarga imágenes
+    slides.forEach(s => {
+      const img = new Image();
+      img.src = s.img;
+    });
+
+    // Inicial
+    bgA.style.backgroundImage = `url("${slides[0].img}")`;
+    titleEl.textContent = slides[0].title;
+    textEl.textContent = slides[0].text;
+    counter.textContent = `1 / ${slides.length}`;
+
+    btn.addEventListener("click", () => {
+      index = (index + 1) % slides.length;
+      showA = !showA;
+      showSlide(index);
+      btn.textContent = index === slides.length - 1
+        ? "Volver al inicio ↺"
+        : "Siguiente ➜";
+    });
+  </script>
+
+</body>
+</html>
